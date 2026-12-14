@@ -35,6 +35,15 @@ add_custom_command(
             "${YOSYS_CMAKE_BINARY_DIR}/"
     COMMENT "Copying SOFA shared lib to the Yosys executable directory"
 )
+add_custom_command(
+    TARGET yosys-mosofa POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E make_directory
+            "${YOSYS_CMAKE_BINARY_DIR}/share/plugins/"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            $<TARGET_FILE:yosys-mosofa>
+            "${YOSYS_CMAKE_BINARY_DIR}/share/plugins/"
+    COMMENT "Copying MOSOFA shared lib to the Yosys plugin directory"
+)
 
 # Define the list of tech libraries
 set(TECH_LIBS "mosofa-h")

@@ -35,6 +35,16 @@ add_custom_command(
             "${YOSYS_CMAKE_BINARY_DIR}/"
     COMMENT "Copying SOFA shared lib to the Yosys executable directory"
 )
+# Copy the shared lib to the share/plugins so that it can be automatically loaded through 'plugin -i' command in Yosys script
+add_custom_command(
+    TARGET yosys-sofa POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E make_directory
+            "${YOSYS_CMAKE_BINARY_DIR}/share/plugins/"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            $<TARGET_FILE:yosys-sofa>
+            "${YOSYS_CMAKE_BINARY_DIR}/share/plugins/"
+    COMMENT "Copying SOFA shared lib to the Yosys plugin directory"
+)
 
 # Define the list of tech libraries
 set(TECH_LIBS "sofa-hd" "qlsofa-hd" "sofa-plus-hd")
