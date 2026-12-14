@@ -75,7 +75,6 @@ jobs:
       - name: Install dependencies
         run: |
           ./.github/workflows/build_dependency_win-msys2-${{ matrix.config.os}}.sh
-          cp /usr/include/FlexLexer.h /mingw64/include/
           cp /usr/include/FlexLexer.h /ucrt64/include/
           python3 -m venv myenv
           source myenv/bin/activate
