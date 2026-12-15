@@ -133,15 +133,15 @@ jobs:
       - name: Check plugin dll
         shell: msys2 {0}
         run: |
-          objdump -p ./build/thirdparty/yosys/yosys-sofa.dll | grep "DLL Name"
-          objdump -p ./build/thirdparty/yosys/yosys-mosofa.dll | grep "DLL Name"
-          objdump -p ./build/thirdparty/yosys/share/plugins/yosys-sofa.dll | grep "DLL Name"
-          objdump -p ./build/thirdparty/yosys/share/plugins/yosys-mosofa.dll | grep "DLL Name"
+          objdump -p ./build/thirdparty/yosys/yosys-sofa.so | grep "DLL Name"
+          objdump -p ./build/thirdparty/yosys/yosys-mosofa.so | grep "DLL Name"
+          objdump -p ./build/thirdparty/yosys/share/plugins/yosys-sofa.so | grep "DLL Name"
+          objdump -p ./build/thirdparty/yosys/share/plugins/yosys-mosofa.so | grep "DLL Name"
 
       - name: Check plugin load
         shell: msys2 {0}
         run: |
-          ./build/thirdparty/yosys/yosys -Q -p "plugin -i ./build/thirdparty/yosys/yosys-sofa.dll; help synth-sofa"
+          ./build/thirdparty/yosys/yosys -Q -p "plugin -i ./build/thirdparty/yosys/yosys-sofa.so; help synth-sofa"
 
       - name: Quick test
         shell: msys2 {0}
