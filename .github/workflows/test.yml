@@ -55,6 +55,7 @@ jobs:
       CC: ${{ matrix.config.cc }}
       CXX: ${{ matrix.config.cxx }}
       CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_MAXSIZE: 2G
       CMAKE_C_COMPILER_LAUNCHER: ccache
       CMAKE_CXX_COMPILER_LAUNCHER: ccache
     steps:
@@ -102,13 +103,13 @@ jobs:
           which python3
           python3 --version
 
-      - name: ccache
-        uses: hendrikmuhs/ccache-action@v1.2
+      # Only the MSYS2 ccache is used, so cache its directory directly
+      - name: Cache ccache directory
+        uses: actions/cache@v5
         with:
-          key: ${{ runner.os }}-msys2-${{ github.job }}-${{ matrix.config.os }}
-          restore-keys: |
-            ${{ runner.os }}-msys2-${{ github.job }}-${{ matrix.config.os }}
-            ${{ runner.os }}-msys2-${{ github.job }}-
+          path: .ccache
+          key: msys2-${{ matrix.config.os }}-ccache-${{ github.sha }}
+          restore-keys: msys2-${{ matrix.config.os }}-ccache-
 
       - name: Get number of CPU cores
         uses: SimenB/github-actions-cpu-cores@v3
@@ -117,8 +118,12 @@ jobs:
       - name: Build
         shell: msys2 {0}
         run: |
-          cat .git/modules/thirdparty/yosys/HEAD
+          # Resolve gcc and g++ to the MSYS2 ccache wrappers
+          export PATH="/${MSYSTEM,,}/lib/ccache/bin:$PATH"
+          which ccache gcc g++
+          ccache -z
           make compile BUILD_TYPE=$BUILD_TYPE -j${{ steps.cpu-cores.outputs.count}}
+          ccache -s -v
 
       - name: Show build tree
         shell: msys2 {0}
