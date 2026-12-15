@@ -4,7 +4,7 @@ yosys-mosofa:
   runtime_log: run.log
   options: "kargs"
   kargs:
-    - name: "-m [MOSOFA_PLUGIN_PATH].dll"
+    - name: "-m [MOSOFA_PLUGIN_PATH].so"
     - name: "-s [runtime_script]"
     - name: "-l [runtime_log]"
 yosys:
