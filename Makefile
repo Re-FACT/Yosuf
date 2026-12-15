@@ -73,11 +73,7 @@ INFRA_ROOT = ${PWD}/utils/refact_infra/
 YAMLLINTER_EXEC ?= ${INFRA_ROOT}/scripts/yaml_linter.py
 
 # Detect operating system and use proper name
-ifeq ($(OS),Windows_NT)
-    YOSYS_PLUGIN_POSTFIX = .dll
-else
-    YOSYS_PLUGIN_POSTFIX = .so
-endif
+YOSYS_PLUGIN_POSTFIX = .so
 
 # Quick test options
 TMP_QUICK_TEST = _tmp_quick_test
