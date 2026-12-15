@@ -54,6 +54,9 @@ jobs:
     env:
       CC: ${{ matrix.config.cc }}
       CXX: ${{ matrix.config.cxx }}
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CMAKE_C_COMPILER_LAUNCHER: ccache
+      CMAKE_CXX_COMPILER_LAUNCHER: ccache
     steps:
       - name: Setup MSYS2
         uses: msys2/setup-msys2@v2
@@ -65,6 +68,9 @@ jobs:
             wget
             git
             make
+          # The MSYS2 shell cannot see the ccache installed by ccache-action
+          pacboy: >-
+            ccache:p
 
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -99,9 +105,9 @@ jobs:
       - name: ccache
         uses: hendrikmuhs/ccache-action@v1.2
         with:
-          key: ${{ runner.os }}-msys2-${{ github.job }}-${{ matrix.config.prefix }}
+          key: ${{ runner.os }}-msys2-${{ github.job }}-${{ matrix.config.os }}
           restore-keys: |
-            ${{ runner.os }}-msys2-${{ github.job }}-${{ matrix.config.prefix }}
+            ${{ runner.os }}-msys2-${{ github.job }}-${{ matrix.config.os }}
             ${{ runner.os }}-msys2-${{ github.job }}-
 
       - name: Get number of CPU cores
@@ -110,8 +116,6 @@ jobs:
 
       - name: Build
         shell: msys2 {0}
-        env:
-          CCACHE_DIR: ${{ github.workspace }}/.ccache
         run: |
           cat .git/modules/thirdparty/yosys/HEAD
           make compile BUILD_TYPE=$BUILD_TYPE -j${{ steps.cpu-cores.outputs.count}}
