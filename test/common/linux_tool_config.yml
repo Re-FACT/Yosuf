@@ -7,3 +7,11 @@ yosys-mosofa:
     - name: "-m [MOSOFA_PLUGIN_PATH].so"
     - name: "-s [runtime_script]"
     - name: "-l [runtime_log]"
+yosys:
+  bin: "[YOSYS_BIN_PATH]"
+  runtime_script: run.ys
+  runtime_log: run.log
+  options: "kargs"
+  kargs:
+    - name: "-s [runtime_script]"
+    - name: "-l [runtime_log]"

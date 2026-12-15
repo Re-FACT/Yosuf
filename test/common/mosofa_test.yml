@@ -1,7 +1,13 @@
 # task configuration
 reg_tasks:
   - name: mosofa-h_quick_test
-    workspace: "[TASK_ROOT]/mosofa/mosofa-h/quick_test/_work"
-    subtasks: "[TASK_ROOT]/mosofa/mosofa-h/quick_test/config/task.yaml"
-    # If there are golden results, pass checks can be performed
-    golden_result: "[TASK_ROOT]/mosofa/mosofa-h/quick_test/config/golden.csv"
+    workspace: "[task_root]/mosofa/mosofa-h/quick_test/_work"
+    subtasks: "[task_root]/mosofa/mosofa-h/quick_test/config/task.yaml"
+    # if there are golden results, pass checks can be performed
+    golden_result: "[task_root]/mosofa/mosofa-h/quick_test/config/golden.csv"
+  - name: mosofa-h_plugin_test
+    workspace: "[task_root]/mosofa/mosofa-h/plugin_test/_work"
+    subtasks: "[task_root]/mosofa/mosofa-h/plugin_test/config/task.yaml"
+    # if there are golden results, pass checks can be performed
+    golden_result: "[task_root]/mosofa/mosofa-h/plugin_test/config/golden.csv"
+
