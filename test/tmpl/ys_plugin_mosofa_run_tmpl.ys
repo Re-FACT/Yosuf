@@ -1,5 +1,5 @@
 # Load the yosuf plugin (shared lib) through -m option. No need to load plugin here
-plugin -i mosofa
+plugin -i yosys-mosofa
 # Read verilog
 read_verilog ${DESIGN_INPUTS}
 # Run synthesis
